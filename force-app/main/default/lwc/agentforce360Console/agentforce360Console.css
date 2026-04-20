@@ -1,0 +1,31 @@
+.container {
+    padding: 0.75rem;
+}
+
+.buttonRow {
+    margin-top: 0.75rem;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.responseLabel {
+    margin-top: 1rem;
+    font-weight: 600;
+}
+
+.iframeWrap {
+    margin-top: 1rem;
+}
+
+.bridgeIframe {
+    width: 100%;
+    min-height: 280px;
+    border: 1px solid #d8dde6;
+    border-radius: 0.25rem;
+}
+
+.error {
+    margin-top: 0.75rem;
+    color: #c23934;
+    font-weight: 600;
+}

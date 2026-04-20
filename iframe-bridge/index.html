@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Agentforce360 Bridge</title>
+    </head>
+    <body>
+        <script>
+            const SALESFORCE_REST_URL =
+                'https://YOUR-SALESFORCE-DOMAIN.my.salesforce.com/services/apexrest/agentforce360/v1/prompt';
+            const ACCESS_TOKEN = 'REPLACE_WITH_OAUTH_ACCESS_TOKEN';
+            const ALLOWED_PARENT_ORIGIN = 'https://YOUR-SALESFORCE-DOMAIN.my.salesforce.com';
+
+            window.addEventListener('message', async (event) => {
+                if (event.origin !== ALLOWED_PARENT_ORIGIN || event.data?.type !== 'AGENT_REQUEST') {
+                    return;
+                }
+
+                try {
+                    const response = await fetch(SALESFORCE_REST_URL, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            Authorization: `Bearer ${ACCESS_TOKEN}`
+                        },
+                        body: JSON.stringify(event.data)
+                    });
+                    const body = await response.json();
+                    window.parent.postMessage(
+                        {
+                            type: 'AGENT_RESPONSE',
+                            markdownResponse: body?.data?.markdownResponse || '',
+                            errorMessage: body?.success ? '' : body?.message || 'Bridge error'
+                        },
+                        event.origin
+                    );
+                } catch (error) {
+                    window.parent.postMessage(
+                        {
+                            type: 'AGENT_RESPONSE',
+                            markdownResponse: '',
+                            errorMessage: error?.message || 'Network error from iframe bridge'
+                        },
+                        event.origin
+                    );
+                }
+            });
+        </script>
+    </body>
+</html>

@@ -1,0 +1,45 @@
+<template>
+    <lightning-card title="Agentforce360 Console" icon-name="utility:einstein">
+        <div class="container">
+            <lightning-textarea
+                label="NLP Prompt"
+                value={promptText}
+                onchange={handlePromptChange}
+                placeholder="Ask your pharma/compliance question..."
+            ></lightning-textarea>
+
+            <div class="buttonRow">
+                <lightning-button
+                    label="Send via iFrame"
+                    variant="brand"
+                    onclick={handleSendViaIframe}
+                    disabled={isBusy}
+                ></lightning-button>
+                <lightning-button
+                    label="Direct Apex Fallback"
+                    variant="neutral"
+                    onclick={handleDirectApex}
+                    disabled={isBusy}
+                ></lightning-button>
+            </div>
+
+            <template if:true={errorMessage}>
+                <div class="error">{errorMessage}</div>
+            </template>
+
+            <template if:true={responseMarkdown}>
+                <div class="responseLabel">Agent Markdown Response</div>
+                <lightning-formatted-rich-text value={responseMarkdown}></lightning-formatted-rich-text>
+            </template>
+
+            <div class="iframeWrap">
+                <iframe
+                    src={iframeUrl}
+                    title="Agentforce360 Iframe Middleware"
+                    class="bridgeIframe"
+                    onload={handleIframeLoad}
+                ></iframe>
+            </div>
+        </div>
+    </lightning-card>
+</template>
